@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('~/public/assets/css/remixicon.css');
+@import url('~/public/assets/css/lib/bootstrap.min.css');
+@import url('~/public/assets/css/lib/apexcharts.css');
+@import url('~/public/assets/css/lib/dataTables.min.css');
+@import url('~/public/assets/css/lib/dataTables.min.css');
+@import url('/assets/css/lib/editor-katex.min.css');
+@import url('~/public/assets/css/lib/editor.atom-one-dark.min.css');
+@import url('~/public/assets/css/lib/editor.quill.snow.css');
+@import url('~/public/assets/css/lib/flatpickr.min.css');
+@import url('~/public/assets/css/lib/full-calendar.css');
+@import url('~/public/assets/css/lib/jquery-jvectormap-2.0.5.css');
+@import url('~/public/assets/css/lib/magnific-popup.css');
+@import url('~/public/assets/css/lib/slick.css');
+@import url('~/public/assets/css/lib/prism.css');
+@import url('~/public/assets/css/lib/file-upload.css');
+@import url('~/public/assets/css/lib/audioplayer.css');
+@import url('~/public/assets/css/lib/animate.min.css');
+@import url('~/public/assets/css/style.css');
+@import url('~/public/assets/css/extra.css');
+@import url('~/public/assets/css/dashboard-colors.css');
+
+/* Apply Inter font globally */
+* {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Roboto',
+    'Oxygen',
+    'Ubuntu',
+    'Cantarell',
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+}
+
+/* Remove focus outlines from buttons and interactive elements */
+button:focus,
+button:focus-visible,
+input:focus,
+textarea:focus,
+select:focus,
+a:focus,
+[role='button']:focus,
+.btn:focus,
+.button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove focus outlines specifically for buttons */
+button,
+input[type='button'],
+input[type='submit'],
+input[type='reset'] {
+  outline: none;
+}
+
+button::-moz-focus-inner,
+input[type='button']::-moz-focus-inner,
+input[type='submit']::-moz-focus-inner,
+input[type='reset']::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 142 84% 95%;
+    --accent-foreground: 142 76% 36%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 142 76% 36%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 142 76% 36%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 142 84% 95%;
+    --sidebar-accent-foreground: 142 76% 36%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 142 76% 36%;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 142 84% 47%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 142 84% 47%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 142 84% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Override Bootstrap container styles for Tailwind compatibility */
+@layer components {
+  .container {
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 2rem !important;
+      padding-right: 2rem !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 4rem !important;
+      padding-right: 4rem !important;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container {
+      padding-left: 5rem !important;
+      padding-right: 5rem !important;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .container {
+      padding-left: 6rem !important;
+      padding-right: 6rem !important;
+    }
+  }
+}
+
+/* Ensure Tailwind padding classes work properly with Bootstrap */
+@layer utilities {
+  .px-4 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .px-6 {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+  .py-20 {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+  .py-32 {
+    padding-top: 8rem !important;
+    padding-bottom: 8rem !important;
+  }
+  .py-16 {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+  .p-4 {
+    padding: 1rem !important;
+  }
+  .p-6 {
+    padding: 1.5rem !important;
+  }
+  .pb-8 {
+    padding-bottom: 2rem !important;
+  }
+  .pt-0 {
+    padding-top: 0 !important;
+  }
+  .space-y-4 > * + * {
+    margin-top: 1rem !important;
+  }
+  .space-y-6 > * + * {
+    margin-top: 1.5rem !important;
+  }
+  .space-y-8 > * + * {
+    margin-top: 2rem !important;
+  }
+  .space-x-1 > * + * {
+    margin-left: 0.25rem !important;
+  }
+  .space-x-2 > * + * {
+    margin-left: 0.5rem !important;
+  }
+  .space-x-3 > * + * {
+    margin-left: 0.75rem !important;
+  }
+  .space-x-4 > * + * {
+    margin-left: 1rem !important;
+  }
+  .space-x-8 > * + * {
+    margin-left: 2rem !important;
+  }
+  .gap-4 {
+    gap: 1rem !important;
+  }
+  .gap-8 {
+    gap: 2rem !important;
+  }
+  .gap-12 {
+    gap: 3rem !important;
+  }
+  .gap-16 {
+    gap: 4rem !important;
+  }
+  .mb-4 {
+    margin-bottom: 1rem !important;
+  }
+  .mb-16 {
+    margin-bottom: 4rem !important;
+  }
+
+  @media (min-width: 768px) {
+    .md\\:px-6 {
+      padding-left: 1.5rem !important;
+      padding-right: 1.5rem !important;
+    }
+    .md\\:py-32 {
+      padding-top: 8rem !important;
+      padding-bottom: 8rem !important;
+    }
+    .md\\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .md\\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    .md\\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .lg\\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .lg\\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    .lg\\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+    .lg\\:grid-cols-7 {
+      grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    }
+    .lg\\:gap-16 {
+      gap: 4rem !important;
+    }
+  }
+}
